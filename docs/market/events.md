@@ -53,6 +53,8 @@
 
 ## 相關功能
 - [個股事件](../events/README.md)：事件前後的歷史統計、行事曆與事件回測
+- [個股事件｜月營收公布](../events/revenue.md)、[財報季](../events/earnings.md)：某個營收月份或某一季財報全市場誰公布了、表現與 T 日反應
+- [個股事件｜融券回補](../events/short-cover.md)：未來的停止融券期間與最後回補日
 - [處置雷達](../disposition/README.md)：注意、處置的推算與統計
 - [排行](rankings.md)：量增、值增類會標出區間內有股數變動的股票
 - [自選股](../watchlist.md)：建立群組後可在「範圍」選擇

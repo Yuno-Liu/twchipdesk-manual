@@ -40,23 +40,28 @@ const sidebars = {
         section('個股分析', 'stock', [
           'kline', 'compare', 'intraday', 'replay', 'report', 'broker', 'bubble', 'map', 'detail',
           'fundamental', 'news', 'health', 'derivatives', 'pairs', 'warrants', 'events', 'material',
-          'etf-holdings', 'warrant-page',
+          'etf-holdings', 'etf-holders', 'warrant-page',
         ]),
         section('策略選股', 'screener', [
-          'screener', 'library', 'signals', 'lab', 'portfolio', 'signal-stats', 'conditions',
+          'screener', 'library', 'signals', 'lab', 'portfolio', 'signal-stats', 'consensus',
+          'conditions',
         ]),
         section('大盤籌碼', 'market', [
           'chips', 'preopen', 'regime', 'live', 'sectors', 'rankings', 'events', 'flow',
           'rotation', 'global', 'active-etf', 'index-weight', 'warrants', 'group',
           'group-compare',
         ]),
-        section('個股事件', 'events', ['calendar', 'dividends', 'backtest', 'rankings', 'material']),
+        section('個股事件', 'events', [
+          'calendar', 'dividends', 'revenue', 'earnings', 'short-cover', 'backtest', 'rankings',
+          'material',
+        ]),
         section('處置雷達', 'disposition', ['daily', 'outlook', 'active', 'pairs', 'stats', 'rules']),
         section('反轉價位', 'reversal', ['list', 'live', 'backtest']),
         section('期權', 'derivatives', ['basis', 'arbitrage', 'futures', 'options', 'chips', 'calendar']),
         section('可轉債', 'cb', ['mainforce', 'signals', 'arbitrage', 'cbas', 'yield']),
+        section('ETF', 'etf', ['overview', 'lookup', 'flows', 'consensus', 'compare', 'dividends']),
         section('分點研究', 'brokers', [
-          'abnormal', 'focus', 'masters', 'important', 'lookup', 'watch', 'groups', 'key',
+          'abnormal', 'focus', 'masters', 'important', 'lookup', 'watch', 'groups', 'key', 'turns',
           'broker-page', 'broker-warrants',
         ]),
         {type: 'doc', id: 'monitor', label: '看盤室'},

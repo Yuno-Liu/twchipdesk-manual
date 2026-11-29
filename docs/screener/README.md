@@ -1,4 +1,4 @@
-<!-- routes: /screener, /screener/library, /screener/signals, /screener/lab, /screener/portfolio, /screener/signal-stats -->
+<!-- routes: /screener, /screener/library, /screener/signals, /screener/lab, /screener/portfolio, /screener/signal-stats, /screener/consensus -->
 # 策略選股
 
 > 位置：頂部選單「策略選股」（網址 `/screener`）
@@ -16,6 +16,7 @@
 | [「策略實驗室」](lab.md) | `/screener/lab` | 以資金、檔數、出場規則與交易成本逐日模擬投資組合；樣本外驗證、參數掃描、保存與比較實驗。 |
 | [「組合與紙上」](portfolio.md) | `/screener/portfolio` | 2～5 個策略的組合回測，以及每晚自動更新的紙上帳戶。 |
 | [「訊號績效」](signal-stats.md) | `/screener/signal-stats` | 策略、技術型態與盤中訊號出現後持有 1～20 日的歷史報酬統計。 |
+| [「共同選出」](consensus.md) | `/screener/consensus` | 同一天被多個策略同時選出的股票：入選策略數、平均名次、連續入選天數與各策略的平均超額（估）；可勾選加入自選。 |
 
 參考：[條件總表](conditions.md)列出全部條件的參數、單位與說明。
 
@@ -26,7 +27,7 @@
 4. 需要持續追蹤時建立[紙上帳戶](portfolio.md#紙上帳戶)；累積一段時間後到[訊號績效](signal-stats.md)比較各策略。
 
 ## 相關功能
-- [自選股](../watchlist.md)（選股結果可加入自選群組）
+- [自選股](../watchlist.md)（選股結果可加入自選群組；欄位群組「策略」看自選股被哪些策略選到）
 - [分點研究](../brokers/README.md)（關鍵分點、異常分點）
 - [大盤籌碼](../market/README.md)（市場狀態儀表）
 - [設定](../settings.md)（交易成本、即時訊號門檻）

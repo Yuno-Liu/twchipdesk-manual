@@ -79,4 +79,6 @@
 - [警示中心](../alerts/README.md)：事件提醒
 - [個股事件｜除權息](dividends.md)
 - [個股事件｜歷史上漲機率排序](rankings.md)
+- [個股事件｜月營收公布](revenue.md)、[財報季](earnings.md)：同一套公布時間與 T 日規則，看某個月份或某一季全市場的公布狀況
+- [個股事件｜融券回補](short-cover.md)：停止融券期間與最後回補日
 - [大盤籌碼｜當日事件](../market/events.md)
