@@ -29,6 +29,7 @@ const sidebars = {
         {type: 'doc', id: 'getting-started', label: '快速入門'},
         {type: 'doc', id: 'mobile', label: '手機版'},
         {type: 'doc', id: 'shortcuts', label: '快捷鍵'},
+        {type: 'doc', id: 'changelog', label: '版本更新'},
       ],
     },
     {
