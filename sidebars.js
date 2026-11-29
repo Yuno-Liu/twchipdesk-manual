@@ -53,7 +53,7 @@ const sidebars = {
         ]),
         section('個股事件', 'events', [
           'calendar', 'dividends', 'revenue', 'earnings', 'short-cover', 'backtest', 'rankings',
-          'material',
+          'material', 'insiders',
         ]),
         section('處置雷達', 'disposition', ['daily', 'outlook', 'active', 'pairs', 'stats', 'rules']),
         section('反轉價位', 'reversal', ['list', 'live', 'backtest']),
