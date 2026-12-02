@@ -48,7 +48,8 @@ const sidebars = {
           'conditions',
         ]),
         section('大盤籌碼', 'market', [
-          'chips', 'preopen', 'regime', 'live', 'sectors', 'rankings', 'events', 'flow',
+          'chips', 'preopen', 'trial', 'regime', 'live', 'sectors', 'rankings', 'events', 'flow',
+          'group-flow',
           'rotation', 'global', 'active-etf', 'index-weight', 'warrants', 'group',
           'group-compare',
         ]),
@@ -66,6 +67,7 @@ const sidebars = {
           'broker-page', 'broker-warrants',
         ]),
         {type: 'doc', id: 'monitor', label: '看盤室'},
+        {type: 'doc', id: 'wall', label: '看盤牆'},
         section('當沖監控', 'daytrade', ['board', 'strategies', 'stream', 'review', 'stats']),
         {type: 'doc', id: 'live', label: '盤中監控'},
         {type: 'doc', id: 'watchlist', label: '自選股（含左側自選欄）'},
