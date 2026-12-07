@@ -61,7 +61,7 @@ const sidebars = {
         section('反轉價位', 'reversal', ['list', 'live', 'backtest']),
         section('期權', 'derivatives', ['basis', 'arbitrage', 'futures', 'options', 'chips', 'calendar']),
         section('可轉債', 'cb', ['mainforce', 'signals', 'arbitrage', 'cbas', 'yield']),
-        section('ETF', 'etf', ['overview', 'lookup', 'flows', 'consensus', 'compare', 'dividends']),
+        section('ETF', 'etf', ['overview', 'lookup', 'flows', 'consensus', 'compare', 'dividends', 'premium']),
         section('分點研究', 'brokers', [
           'abnormal', 'focus', 'masters', 'important', 'lookup', 'watch', 'groups', 'key', 'turns',
           'broker-page', 'broker-warrants',
