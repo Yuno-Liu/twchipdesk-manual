@@ -1,4 +1,4 @@
-<!-- routes: /screener, /screener/library, /screener/signals, /screener/lab, /screener/portfolio, /screener/signal-stats, /screener/consensus -->
+<!-- routes: /screener, /screener/library, /screener/signals, /screener/lab, /screener/portfolio, /screener/signal-stats, /screener/consensus, /screener/live -->
 # 策略選股
 
 > 位置：頂部選單「策略選股」（網址 `/screener`）
@@ -17,6 +17,7 @@
 | [「組合與紙上」](portfolio.md) | `/screener/portfolio` | 2～5 個策略的組合回測，以及每晚自動更新的紙上帳戶。 |
 | [「訊號績效」](signal-stats.md) | `/screener/signal-stats` | 策略、技術型態與盤中訊號出現後持有 1～20 日的歷史報酬統計。 |
 | [「共同選出」](consensus.md) | `/screener/consensus` | 同一天被多個策略同時選出的股票：入選策略數、平均名次、連續入選天數與各策略的平均超額（估）；可勾選加入自選。 |
+| [「即時清單」](live.md) | `/screener/live` | 設定頁「盤中即時選股」的開關開啟後才出現（關閉時直接開網址顯示找不到頁面）：自訂條件的清單，盤中每秒依逐筆成交更新，列出目前符合的股票、各條件的值與進出事件。 |
 
 參考：[條件總表](conditions.md)列出全部條件的參數、單位與說明。
 

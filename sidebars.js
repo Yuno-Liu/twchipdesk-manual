@@ -45,7 +45,7 @@ const sidebars = {
         ]),
         section('策略選股', 'screener', [
           'screener', 'library', 'signals', 'lab', 'portfolio', 'signal-stats', 'consensus',
-          'conditions',
+          'conditions', 'live',
         ]),
         section('大盤籌碼', 'market', [
           'chips', 'preopen', 'trial', 'regime', 'live', 'sectors', 'rankings', 'events', 'flow',
