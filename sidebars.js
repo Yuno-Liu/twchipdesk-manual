@@ -39,7 +39,7 @@ const sidebars = {
       items: [
         {type: 'doc', id: 'home', label: '首頁'},
         section('個股分析', 'stock', [
-          'kline', 'compare', 'intraday', 'replay', 'report', 'broker', 'bubble', 'map', 'detail',
+          'overview', 'kline', 'compare', 'intraday', 'replay', 'report', 'broker', 'bubble', 'map', 'detail',
           'fundamental', 'news', 'health', 'derivatives', 'pairs', 'warrants', 'events', 'material',
           'etf-holdings', 'etf-holders', 'warrant-page',
         ]),
