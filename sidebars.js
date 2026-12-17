@@ -59,7 +59,7 @@ const sidebars = {
         ]),
         section('處置雷達', 'disposition', ['daily', 'outlook', 'active', 'pairs', 'stats', 'rules']),
         section('反轉價位', 'reversal', ['list', 'live', 'backtest']),
-        section('期權', 'derivatives', ['basis', 'arbitrage', 'futures', 'options', 'chips', 'calendar']),
+        section('期權', 'derivatives', ['basis', 'arbitrage', 'futures', 'options', 'combo', 'chips', 'calendar']),
         section('可轉債', 'cb', ['mainforce', 'signals', 'arbitrage', 'cbas', 'yield']),
         section('ETF', 'etf', ['overview', 'lookup', 'flows', 'consensus', 'compare', 'dividends', 'premium']),
         section('分點研究', 'brokers', [
