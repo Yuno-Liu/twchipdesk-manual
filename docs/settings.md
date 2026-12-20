@@ -158,6 +158,7 @@
 | `Realtime:Quotes:FinMind:CostPerRequest` | 50 | 1～50 | 一次取多檔的 FinMind 請求算幾次用量（估；確認只算 1 次後改成 1） |
 | `Realtime:Quotes:FinMind:ParitySeconds` | 60 | 0～600 | 由券商提供時，背景以 FinMind 比對的間隔（秒）；0＝不比對；2027 年 1 月底後自動停止 |
 | `Realtime:Quotes:AutoPromote` | 開啟 | 開、關 | 來源為 Shadow 時，比對全部通過就在下一個不是結算日的交易日自動改由券商提供一天；關閉時只記錄比對結果 |
+| `Realtime:Quotes:Overlay:Mode` | Off | Off、Observe、On | 盤中即時覆蓋：Off＝關閉；Observe＝只在背景計算與統計，不改畫面；On＝畫面上的股票現價、高低、量改用比這一輪更新的逐筆成交，並每 0.25 秒（手機版 1.5 秒）送出有變的報價。見[系統｜即時覆蓋](system.md#即時覆蓋) |
 
 - 自動改用的日子是下一個不是結算日的交易日：跳過週三與週五，結算日遇休市順延時，順延後的那一天也跳過。
 - 系統只用已經連上的券商連線取報價，不會為了取報價去連線。
