@@ -39,7 +39,7 @@ const sidebars = {
       items: [
         {type: 'doc', id: 'home', label: '首頁'},
         section('個股分析', 'stock', [
-          'overview', 'kline', 'compare', 'intraday', 'replay', 'report', 'broker', 'bubble', 'map', 'detail',
+          'overview', 'kline', 'compare', 'similar', 'intraday', 'replay', 'report', 'broker', 'bubble', 'map', 'detail',
           'fundamental', 'news', 'health', 'derivatives', 'pairs', 'warrants', 'events', 'material',
           'etf-holdings', 'etf-holders', 'warrant-page',
         ]),
@@ -57,7 +57,7 @@ const sidebars = {
           'calendar', 'dividends', 'revenue', 'earnings', 'short-cover', 'backtest', 'rankings',
           'material', 'insiders',
         ]),
-        section('處置雷達', 'disposition', ['daily', 'outlook', 'active', 'pairs', 'stats', 'rules']),
+        section('處置雷達', 'disposition', ['daily', 'outlook', 'active', 'exit-day', 'pairs', 'stats', 'rules']),
         section('反轉價位', 'reversal', ['list', 'live', 'backtest']),
         section('期權', 'derivatives', ['basis', 'arbitrage', 'futures', 'options', 'combo', 'chips', 'calendar', 'settlement']),
         section('可轉債', 'cb', ['mainforce', 'signals', 'arbitrage', 'cbas', 'yield']),
