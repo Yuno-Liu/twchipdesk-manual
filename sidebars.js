@@ -28,6 +28,7 @@ const sidebars = {
       items: [
         {type: 'doc', id: 'getting-started', label: '快速入門'},
         {type: 'doc', id: 'mobile', label: '手機版'},
+        {type: 'doc', id: 'list-tools', label: '清單共用操作'},
         {type: 'doc', id: 'shortcuts', label: '快捷鍵'},
         {type: 'doc', id: 'changelog', label: '版本更新'},
       ],
@@ -44,7 +45,7 @@ const sidebars = {
           'etf-holdings', 'etf-holders', 'warrant-page',
         ]),
         section('策略選股', 'screener', [
-          'screener', 'library', 'signals', 'lab', 'portfolio', 'signal-stats', 'consensus',
+          'screener', 'why-not', 'library', 'signals', 'lab', 'portfolio', 'signal-stats', 'consensus',
           'conditions', 'live',
         ]),
         section('大盤籌碼', 'market', [
