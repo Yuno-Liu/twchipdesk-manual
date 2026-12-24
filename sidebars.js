@@ -71,6 +71,8 @@ const sidebars = {
         {type: 'doc', id: 'wall', label: '看盤牆'},
         section('當沖監控', 'daytrade', ['board', 'strategies', 'stream', 'review', 'stats']),
         {type: 'doc', id: 'live', label: '盤中監控'},
+        {type: 'doc', id: 'live-limits', label: '漲跌停看板'},
+        {type: 'doc', id: 'live-open', label: '開盤五分鐘對照'},
         {type: 'doc', id: 'watchlist', label: '自選股（含左側自選欄）'},
         {type: 'doc', id: 'portfolio', label: '持股'},
         {type: 'doc', id: 'alerts/README', label: '警示中心（右上角鈴鐺）'},
