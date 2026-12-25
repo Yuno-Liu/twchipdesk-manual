@@ -64,7 +64,7 @@ const sidebars = {
         section('可轉債', 'cb', ['mainforce', 'signals', 'arbitrage', 'cbas', 'yield']),
         section('ETF', 'etf', ['overview', 'lookup', 'flows', 'consensus', 'compare', 'dividends', 'premium']),
         section('分點研究', 'brokers', [
-          'abnormal', 'focus', 'masters', 'important', 'lookup', 'watch', 'groups', 'key', 'turns',
+          'abnormal', 'focus', 'masters', 'important', 'lookup', 'watch', 'groups', 'key', 'turns', 'history',
           'broker-page', 'broker-warrants',
         ]),
         {type: 'doc', id: 'monitor', label: '看盤室'},
@@ -73,6 +73,7 @@ const sidebars = {
         {type: 'doc', id: 'live', label: '盤中監控'},
         {type: 'doc', id: 'live-limits', label: '漲跌停看板'},
         {type: 'doc', id: 'live-open', label: '開盤五分鐘對照'},
+        {type: 'doc', id: 'live-slot-volume', label: '同時段量能'},
         {type: 'doc', id: 'watchlist', label: '自選股（含左側自選欄）'},
         {type: 'doc', id: 'portfolio', label: '持股'},
         {type: 'doc', id: 'alerts/README', label: '警示中心（右上角鈴鐺）'},

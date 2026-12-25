@@ -37,7 +37,7 @@
 |---|---|
 | FinMind | 輸入、驗證、清除 FinMind token（輸入後只顯示「已設定」，不會再顯示內容），以及方案配額、自我限制比例、各請求通道的每小時用量上限、重試間隔、逾時與重試預算（FinMind 持續出錯時，一段時間內的重試次數最多為請求數的固定比例，避免重試放大請求量；改了要重新啟動服務才生效）。 |
 | 交易日曆 | 未來 14 天每天是交易日或休市與來源；「標記臨時休市」（例如颱風停市，按「標記為休市」）與「取消標記」；「立即更新交易日曆」重抓 FinMind 交易日曆。FinMind 日曆與已記錄的資料不一致時會持續提示，可在這裡確認。這個區塊的操作立即生效。 |
-| 回補 | 初次回補的起始年份、是否納入興櫃與 ETF、分點回補的交易日數與範圍；下方有與資料狀態頁相同的回補進度。 |
+| 回補 | 初次回補的起始年份、是否納入興櫃與 ETF、分點回補的交易日數與範圍；下方有與資料狀態頁相同的回補進度。另有[補抓歷史](brokers/history.md)的開關（`BrokerHistory:Enabled`，預設關）與磁碟至少要剩多少空間（`BrokerHistory:MinFreeGb`，預設 60 GB，低於時自動暫停）。 |
 | 即時 | 盤中快照輪詢間隔（股票預設 10 秒、期貨 30 秒）、個股分時明細的券商逐筆（預設關閉，見下方 [即時區塊的個股分時明細](#即時區塊的個股分時明細)）、大單與特大單的判定方式與門檻、族群異動的偵測參數；[警示中心](alerts/README.md)的每分鐘最多提示則數（`Alerts:MaxPerMinute`，預設 10；盤中逐筆與試撮警示另計 `Alerts:Tape:MaxPushPerMinute`，預設 5，1～30，不佔用前者）、預設冷卻分鐘（`Alerts:DefaultCooldownMinutes`，預設 10）、觸發紀錄保存天數（`Alerts:LogKeepDays`，預設 30，1～365 日曆日；每個交易日 15:55 刪除超過天數的紀錄）與觸發後結果（規則成效用，估）保存天數（`Alerts:OutcomeKeepDays`，預設 730，30～3650 日曆日；刪除規則或紀錄時不刪）；[每日彙總](alerts/README.md#每日彙總)的簡短版（`Alerts:DailySummary:Enabled`，預設開）與時間（`Alerts:DailySummary:Time`，預設 15:30，可設 14:00～20:00）、完整版（`Alerts:DailySummary:FullEnabled`，預設開）與時間（`Alerts:DailySummary:FullTime`，預設 20:30，可設 15:00～20:40；時間超出範圍時用預設時間）、是否包含自選股（`Alerts:DailySummary:IncludeWatchlist`，預設是；關閉時只計算持股）；[手機推播](alerts/README.md#手機推播鎖定畫面也收得到)的總開關（`WebPush:Enabled`，預設開；關閉時不送任何推播，已開啟的裝置保留）、推播聯絡位址（`WebPush:Subject`，預設空白；`mailto:` 或 `https:` 開頭，會隨每次推播送到 Apple 或 Google 的推送服務，空白時不能開啟推播）、每台裝置每天最多幾則（`WebPush:MaxPerDay`，預設 50，1～500）與每分鐘最多幾則（`WebPush:MaxPerMinute`，預設 3，1～10，其餘合併）。推播的金鑰由系統在伺服器產生並加密保存，不在設定頁出現、不進設定匯出；[盤中行情斷線提示](system.md#盤中行情斷線提示)的開關（`Realtime:OutageNotice:Enabled`，預設開）；[處置股撮合倒數](disposition/active.md#撮合倒數)的開關（`MatchClock:Enabled`，預設關，切換後不必重新啟動）。 |
 | 預估成交量 | 預估量模型的參數，以及「特殊日清單」：只需維護資料來源沒有提供的指數成分調整日（結算日、長假前後、除權息、處置、新上市會自動判定）。 |
 | 行情來源 | 即時行情要用富邦、玉山或兩者（策略）、兩家同時使用時的待命方式、故障轉移與移回的秒數、每分鐘搬移上限、平衡容忍度，以及指數由哪個來源接收；顯示實際使用的來源、不一致警告、合併容量表與最近的搬移紀錄，見下方 [行情來源](#行情來源)。 |
@@ -193,6 +193,7 @@
 | `Alerts:Watch:NightConnect` | 關閉 | 開、關 | 有「包含夜盤」的警示規則時，夜盤 15:00～次日 05:00 自動連線接收這些期貨的行情（每晚多一次券商認證）；關閉時夜盤只有在打開期權頁面時才會判斷 |
 | `Alerts:Watch:MaxPushPerMinute` | 5 | 1～30 | 這三種警示合計每分鐘最多推送幾則，超過的合併成一則；不佔用其他警示的名額 |
 | `LimitBoard:Enabled` | 關閉 | 開、關 | [漲跌停看板](live-limits.md)：盤中每 5 秒計算一次 |
+| `SlotVolume:Enabled` | 開啟 | 開、關 | [同時段量能](live-slot-volume.md)：交易日盤前算好每檔平常各時段的量；關閉時分頁不出現，即時清單的「W 秒量能倍數」改用 5 日均量平均分攤 |
 | `OpenBoard:Enabled` | 關閉 | 開、關 | [開盤五分鐘對照](live-open.md)：09:00～09:15 每秒計算一次；最後試撮價需要另外開啟 `TrialWatch:Enabled` |
 | `IndexDrivers:Enabled` | 關閉 | 開、關 | 指數漲跌是誰拉的：盤中每分鐘統計成分股的貢獻點數（估），顯示在[權值股](market/index-weight.md#指數漲跌是誰拉的)與[即時大盤](market/live.md#指數漲跌是誰拉的) |
 | `Realtime:PreOpenCheck:Enabled` | 關閉 | 開、關 | [開盤前連線檢查](home.md#開盤前連線檢查)：交易日 08:35、08:50 各檢查一次，結果在首頁，有問題時通知；只讀狀態，不會重新連線 |
