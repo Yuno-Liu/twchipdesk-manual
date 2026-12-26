@@ -13,7 +13,7 @@ const config = {
   trailingSlash: false,
 
   onBrokenLinks: 'throw',
-  onBrokenAnchors: 'warn',
+  onBrokenAnchors: 'throw',
 
   i18n: {
     defaultLocale: 'zh-Hant',

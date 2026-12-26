@@ -114,6 +114,26 @@
 
 個股頁與它的[獨立視窗](stock/intraday.md#開成獨立視窗多螢幕)都算「正在看」；同時看的股票超過上限時，最久沒看的那一檔先停止保留。
 
+### 大單門檻與大戶散戶
+
+「即時」區塊裡決定大單、特大單與[大戶散戶橫條](stock/intraday.md#大戶散戶橫條與標籤)的項目。**預設維持原本的規則與來源**；兩項可以分開切換。
+
+| 項目 | 預設 | 範圍 | 用途 | 生效 |
+|---|---|---|---|---|
+| `Intraday:OrderSizeMode` | distribution | distribution、adaptive、amount | 大單規則：distribution＝個股分布（張數）、adaptive＝個股金額、amount＝固定金額 | distribution 與 adaptive 互換從下一個交易日，過去的日子不變；amount 對全部日子有效，下一次載入盤中參考資料時 |
+| `Intraday:Flow:Source` | Observe | Observe、Snapshot、Tape | 盤中大戶散戶的來源：Observe＝畫面用快照估算，背景以券商逐筆累計並對帳；Snapshot＝只用快照；Tape＝用券商逐筆累計 | 改成 Tape：下一個交易日或服務重新啟動；改成 Snapshot：約 5 秒內，當天不再切回 |
+| `Intraday:OrderSizeHalfLifeDays` | 5 | 1～40 | 個股金額：幾個交易日前的資料影響減半；筆數不足的股票自動加倍，最多 40 | 下一次計算門檻 |
+| `Intraday:OrderSizePriorTopTicks` | 15 | 1～200 | 個股金額：越大越依賴同類股票 | 下一次計算門檻 |
+| `Intraday:ControlMinBandPct` | 5 | 1～30 | 標籤：和平常的占比至少差幾個百分點才算偏離 | 立即 |
+| `Intraday:ControlNoiseFactor` | 4500 | 0～20000 | 標籤：成交還少時放寬範圍的程度，越大越不容易出現標籤 | 立即 |
+| `Intraday:BigOrderFloorAmount` | 100,000 元 | 0 以上 | 大單門檻低於它時不給標籤；當沖監控的單筆也至少要達到它 | 標籤立即；當沖監控下一個交易日 |
+| `Signals:BigOrderMinAmount` | 1,000,000 元 | 0 以上 | 個股金額規則時，大單敲進、警示中心大單與逐筆警示的單筆最低金額 | 立即 |
+| `Intraday:ControlHighPct`、`Intraday:ControlLowPct` | 60、40 | 0～100 | 只用於舊規則而且已更新為精確值的日子 | 立即 |
+
+- 換成個股金額後，低價股的大單會變多（原本 100 萬元的下限讓很多低價股完全沒有大單），高價股的門檻可能高於 100 萬元；同一檔在換規則前後的大戶散戶不能直接相比。
+- 兩個設定都維持預設時，規則的算法不變，但個股分布的樣本改由每天收盤後的全市場逐筆累計補齊（原本只有少數股票有逐筆），而且只計連續撮合。開始使用後約 3 個交易日起，很多股票會由同價位中位數改用本股資料，張數門檻、大單清單、大單敲進與警示中心的大單數量會跟著調整。不想累計逐筆時把 `Intraday:Flow:Source` 改成 Snapshot。
+- 提示太多：先調高 `Signals:BigOrderMinAmount`。逐筆累計有問題：把來源改成 Snapshot。門檻不合理：把規則改回 distribution，下一個交易日生效。
+
 ### 均價算法
 
 「即時」區塊的 `Intraday:AvgPriceMethod` 決定盤中「均價」怎麼算。**預設是 amount，與加入這個設定之前完全相同**。
