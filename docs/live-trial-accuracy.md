@@ -1,7 +1,7 @@
 <!-- routes: /live/trial-accuracy -->
 # 盤中監控｜幾點的試撮才準
 
-> 位置：頂部選單「盤中監控」→「試撮準度」分頁（網址 `/live/trial-accuracy`）
+> 位置：頂部選單「盤中監控」→「開盤前」→「試撮準度」分頁（網址 `/live/trial-accuracy`）
 > 資料更新：每個交易日記下十二個時間點，當天 18:40 整理後列入統計
 
 設定頁「即時」區塊的 `TrialAccuracy:Enabled` 控制，**預設關閉**；試撮來自[試撮監控](market/trial.md)，所以 `TrialWatch:Enabled` 也要開啟。關閉後分頁不出現，直接開網址顯示找不到頁面。

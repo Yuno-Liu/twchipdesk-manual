@@ -82,6 +82,8 @@ const sidebars = {
         {type: 'doc', id: 'live-trial-accuracy', label: '試撮準度'},
         {type: 'doc', id: 'live-pullback', label: '回檔抗跌'},
         {type: 'doc', id: 'live-solo', label: '獨立行情'},
+        {type: 'doc', id: 'live-futures-trial', label: '股期對照試撮'},
+        {type: 'doc', id: 'live-group-preopen', label: '族群開盤前'},
         {type: 'doc', id: 'watchlist', label: '自選股（含左側自選欄）'},
         {type: 'doc', id: 'portfolio', label: '持股'},
         {type: 'doc', id: 'alerts/README', label: '警示中心（右上角鈴鐺）'},
