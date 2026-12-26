@@ -126,6 +126,7 @@
 | `Intraday:OrderSizePriorTopTicks` | 15 | 1～200 | 個股金額：越大越依賴同類股票 | 下一次計算門檻 |
 | `Intraday:ControlMinBandPct` | 5 | 1～30 | 標籤：和平常的占比至少差幾個百分點才算偏離 | 立即 |
 | `Intraday:ControlNoiseFactor` | 4500 | 0～20000 | 標籤：成交還少時放寬範圍的程度，越大越不容易出現標籤 | 立即 |
+| `Intraday:ControlEarlyFactor` | 4 | 0～10 | 標籤：離收盤還久時放寬範圍的程度，越大早盤越不容易出現標籤；0 為不放寬 | 立即 |
 | `Intraday:BigOrderFloorAmount` | 100,000 元 | 0 以上 | 大單門檻低於它時不給標籤；當沖監控的單筆也至少要達到它 | 標籤立即；當沖監控下一個交易日 |
 | `Signals:BigOrderMinAmount` | 1,000,000 元 | 0 以上 | 個股金額規則時，大單敲進、警示中心大單與逐筆警示的單筆最低金額 | 立即 |
 | `Intraday:ControlHighPct`、`Intraday:ControlLowPct` | 60、40 | 0～100 | 只用於舊規則而且已更新為精確值的日子 | 立即 |
@@ -215,8 +216,29 @@
 | `LimitBoard:Enabled` | 關閉 | 開、關 | [漲跌停看板](live-limits.md)：盤中每 5 秒計算一次 |
 | `SlotVolume:Enabled` | 開啟 | 開、關 | [同時段量能](live-slot-volume.md)：交易日盤前算好每檔平常各時段的量；關閉時分頁不出現，即時清單的「W 秒量能倍數」改用 5 日均量平均分攤 |
 | `OpenBoard:Enabled` | 關閉 | 開、關 | [開盤五分鐘對照](live-open.md)：09:00～09:15 每秒計算一次；最後試撮價需要另外開啟 `TrialWatch:Enabled` |
+| `CloseCross:Enabled` | 關閉 | 開、關 | [最後一盤才過關鍵價](live-close-cross.md)：13:25～13:36 列出靠收盤那一筆才越過關鍵價的股票，每晚另外記下隔天比較用的資料；需要另外開啟 `TrialWatch:Enabled` |
+| `CloseIndex:Enabled` | 關閉 | 開、關 | [預估收盤指數](live-close-index.md)：13:25 起用試撮價推估收盤指數（估），每天記一筆預估與實際；需要另外開啟 `TrialWatch:Enabled` |
 | `IndexDrivers:Enabled` | 關閉 | 開、關 | 指數漲跌是誰拉的：盤中每分鐘統計成分股的貢獻點數（估），顯示在[權值股](market/index-weight.md#指數漲跌是誰拉的)與[即時大盤](market/live.md#指數漲跌是誰拉的) |
+| `HaltWatch:Enabled` | 關閉 | 開、關 | [暫緩撮合與延後開收盤](live-halts.md)：盤中每秒看一次試撮，並把事件記進資料庫；要另外開啟 `TrialWatch:Enabled` 才收得到試撮 |
+| `HaltWatch:RefMinutes` | 5 | 1～15 分鐘 | 「接近觸發（估）」的參考價用前幾分鐘的成交均價；還沒有核對到官方條文 |
+| `HaltWatch:TriggerPct` | 3.5 | 1～10 % | 「接近觸發（估）」的門檻；還沒有核對到官方條文 |
+| `HaltWatch:HaltSeconds` | 120 | 0～900 秒 | 盤中暫緩多久，用來推算預計恢復時間（估）；0 為不顯示 |
+| `HaltWatch:DelayOpenSeconds` | 120 | 0～900 秒 | 延後開盤多久（估）；0 為不顯示 |
+| `HaltWatch:DelayCloseSeconds` | 180 | 0～360 秒 | 延後收盤多久（估）；0 為不顯示 |
+| `HaltWatch:ExemptMinutes` | 10 | 0～60 分鐘 | 「接近觸發（估）」在 13:30 前幾分鐘不列 |
+| `SurgeWatch:Enabled` | 關閉 | 開、關 | [急拉後續漲或吐回](live-surges.md)：盤中每 2 秒比較一次，並把事件記進資料庫 |
+| `SurgeWatch:Minutes` | 3 | 1～10 分鐘 | 看幾分鐘內的漲跌 |
+| `SurgeWatch:Multiple` | 5 | 2～20 倍 | 達這檔平常同樣分鐘數波動的幾倍才算；調小件數會變多。中途修改會讓前後的統計不能直接比 |
+| `SurgeWatch:MinPct` | 0.8 | 0.3～10 % | 不論平常波動多小，至少要漲跌多少 |
+| `SurgeWatch:MinAmountWan` | 500 | 0～100000 萬元 | 這幾分鐘的成交金額下限 |
+| `LeaderFollow:Enabled` | 關閉 | 開、關 | [龍頭漲停後看同族群](live-leaders.md)：把當天的族群名單與之後的表現記進資料庫；要另外開啟 `LimitBoard:Enabled` |
+| `LeaderFollow:MaxChangePct` | 5 | 1～9 % | 龍頭鎖住時漲幅低於多少算還沒大漲 |
+| `LeaderFollow:MinCorrelation` | 0.5 | 0～0.95 | 和龍頭的同步程度至少多少才列入名單 |
 | `Realtime:PreOpenCheck:Enabled` | 關閉 | 開、關 | [開盤前連線檢查](home.md#開盤前連線檢查)：交易日 08:35、08:50 各檢查一次，結果在首頁，有問題時通知；只讀狀態，不會重新連線 |
+| `TrialAccuracy:Enabled` | 關閉 | 開、關 | [試撮準度](live-trial-accuracy.md)：記下十二個時間點的試撮價量，晚上和實際撮合價比較；需要同時開啟 `TrialWatch:Enabled` |
+| `TrialAccuracy:KeepDays` | 520 | 60～2,000 | 試撮時間點每日紀錄保留的交易日數，更早的每晚刪除 |
+| `Pullback:Enabled` | 關閉 | 開、關 | [回檔抗跌](live-pullback.md)：大盤盤中拉回時跌得少、反彈先走的股票，並累積上榜之後的表現 |
+| `SoloMove:Enabled` | 關閉 | 開、關 | [獨立行情](live-solo.md)：扣掉大盤與族群後只有自己在動的股票，並累積達到門檻之後的表現 |
 
 ### 即時套利四項
 
@@ -562,6 +584,7 @@
 | `Retention:DayTradeLightDays` | 180 | 120～3,650 | [當沖監控](daytrade/README.md)的亮燈、熄燈、攻擊結束事件保存天數；[績效](daytrade/stats.md)查不到更早的燈號統計 |
 | `Retention:DayTradeEventDays` | 730 | 30 以上 | 當沖監控的「策略符合」事件保存天數；燈號類事件也不會超過這個天數 |
 | `Retention:SignalContextDays` | 90 | 30～3,650 | [即時訊號](screener/signals.md)附帶的「籌碼特徵」保留天數；超過後只清空這一欄，訊號本身永久保留 |
+| `Retention:ClosingFollowDays` | 520 | 60～2,000 | 收盤特徵與隔天結果保留幾個交易日，給[收盤價差、尾盤拆解](market/rankings.md)與[收盤過關鍵價](live-close-cross.md)的隔天統計用；每晚 18:28 清理，統計最多看最近 250 個交易日 |
 | `Retention:LogDays` | 30 | 1 以上 | 服務日誌檔的保留天數（只算有日誌的日子，服務沒有執行的日子不算）；單一檔案到 100 MB 會自動換新檔，總檔數最多為天數的 10 倍。改了要重新啟動才生效 |
 
 ## 操作步驟

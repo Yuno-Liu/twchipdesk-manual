@@ -27,7 +27,7 @@
 - [分點研究](brokers/README.md)：異常分點、今日焦點、高手分點、重要分點、分點查詢、自選分點組合、分點群組、關鍵分點、[庫存轉向](brokers/turns.md)、[補抓歷史](brokers/history.md)，以及分點個別頁（含跟隨回測）與分點權證進出
 - [看盤室](monitor.md)
 - [當沖監控](daytrade/README.md)：燈號表、策略、流水牆（語音播報）、盤後選股、績效（含單股回放）
-- [盤中監控](live.md)：成交動態、盤中權證力道（估）、監控範圍（設定頁開啟後才出現在選單）；另有[漲跌停看板](live-limits.md)、[開盤五分鐘對照](live-open.md)兩頁（預設關閉），以及[同時段量能](live-slot-volume.md)（預設開啟）
+- [盤中監控](live.md)：成交動態、盤中權證力道（估）、監控範圍（設定頁開啟後才出現在選單）；另有[漲跌停看板](live-limits.md)、[開盤五分鐘對照](live-open.md)兩頁（預設關閉），以及[同時段量能](live-slot-volume.md)（預設開啟）、[收盤過關鍵價](live-close-cross.md)與[預估收盤指數](live-close-index.md)、[暫緩撮合與延後開收盤](live-halts.md)、[急拉後續漲或吐回](live-surges.md)、[龍頭漲停後看同族群](live-leaders.md)、[試撮準度](live-trial-accuracy.md)、[回檔抗跌](live-pullback.md)、[獨立行情](live-solo.md)（預設關閉）
 - [自選股（含左側自選欄）](watchlist.md)：欄位群組含「策略」（被哪些策略選到）與「族群位置」（所在族群的輪動位置）
 - [持股](portfolio.md)：持股的「策略」小分頁、風險分頁「依輪動象限（估）」
 - [警示中心（右上角鈴鐺）](alerts/README.md)：規則、觸發紀錄、通知設定
