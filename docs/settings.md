@@ -175,7 +175,7 @@
 | `Realtime:Quotes:RoundBudgetSeconds` | 6 | 2～20 | 一輪（含換券商與 FinMind 補救）最多花幾秒 |
 | `Realtime:Quotes:MinRowRatio` | 0.98 | 0.5～1 | 回應的股票檔數至少要是前一交易日有成交檔數的多少，這一輪才算取得完整資料 |
 | `Realtime:Quotes:StaleSeconds` | 30 | 10～300 | 逐檔落後的輔助門檻（秒，只用於狀態顯示） |
-| `Realtime:Quotes:BookMaxAgeSeconds` | 30 | 5～300 | 補最佳一檔時五檔最舊可以是幾秒；更舊時最佳買賣價留空，這一檔不判定漲跌停鎖死 |
+| `Realtime:Quotes:BookMaxAgeSeconds` | 30 | 5～300 | 補最佳一檔時五檔最多可以比報價舊幾秒；更舊時改用最近一筆成交所帶的買賣價，都沒有時留空，這一檔不判定漲跌停鎖死 |
 | `Realtime:Quotes:FinMind:Mode` | Auto | Auto、WholeMarket、Limited、Off | FinMind 最後備援的方式：Auto＝全市場可用的最後一天以前取全部股票，之後只取 50 檔以內（加權、櫃買、持股、自選）；Off＝不用 FinMind 備援 |
 | `Realtime:Quotes:FinMind:WholeMarketUntil` | 2027-01-31 | 日期 | FinMind 全市場快照可用的最後一天；之後來源仍是 FinMind 時只有 50 檔以內會更新，資料狀態頁會出現紅字警告 |
 | `Realtime:Quotes:FinMind:MaxPerHour` | 600 | 60～3000 | FinMind 備援每小時的用量上限（依計費估計加權） |
