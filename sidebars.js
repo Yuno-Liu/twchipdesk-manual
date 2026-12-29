@@ -56,7 +56,7 @@ const sidebars = {
         ]),
         section('個股事件', 'events', [
           'calendar', 'dividends', 'revenue', 'earnings', 'short-cover', 'backtest', 'rankings',
-          'material', 'insiders',
+          'material', 'insiders', 'buybacks',
         ]),
         section('處置雷達', 'disposition', ['daily', 'outlook', 'active', 'exit-day', 'pairs', 'stats', 'rules']),
         section('反轉價位', 'reversal', ['list', 'live', 'backtest']),

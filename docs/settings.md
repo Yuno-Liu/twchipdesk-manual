@@ -219,7 +219,8 @@
 | `Alerts:Indicator:MaxStocks` | 200 | 10～200 | 技術指標全部規則合計最多判斷幾檔；持股優先，其餘依代號 |
 | `Alerts:SealDrop:Enabled` | 關閉 | 開、關 | [漲跌停封單減少](alerts/README.md#漲跌停封單減少)；要另外開啟 `LimitBoard:Enabled` 與 `LimitSeal:Enabled` |
 | `Alerts:TaifexNotice:Enabled` | 開啟 | 開、關 | [期交所通知](alerts/README.md#期交所通知)：期貨保證金調整與契約調整；只讀已存的期交所資料，沒有這種規則時不查 |
-| `Alerts:Notice:MaxPushPerMinute` | 5 | 1～30 | 處置通知、分點動向、技術指標、封單減少、期交所通知五種警示合計每分鐘最多推送幾則，超過的合併成一則；不佔用其他警示的名額 |
+| `Alerts:Buyback:Enabled` | 開啟 | 開、關 | [庫藏股通知](alerts/README.md#庫藏股通知)：新決議、進度公告、快到期、現價到買回下限；每 5 分鐘看一次已存的公告，不另外抓資料，沒有這種規則時不查 |
+| `Alerts:Notice:MaxPushPerMinute` | 5 | 1～30 | 處置通知、分點動向、技術指標、封單減少、期交所通知、庫藏股通知六種警示合計每分鐘最多推送幾則，超過的合併成一則；不佔用其他警示的名額 |
 | `LimitBoard:Enabled` | 關閉 | 開、關 | [漲跌停看板](live-limits.md)：盤中每 5 秒計算一次 |
 | `LimitSeal:Enabled` | 關閉 | 開、關 | [封單續航](live-limits.md#封單續航)：估計鎖住的股票封單還能撐幾分鐘；要另外開啟 `LimitBoard:Enabled` |
 | `SlotVolume:Enabled` | 開啟 | 開、關 | [同時段量能](live-slot-volume.md)：交易日盤前算好每檔平常各時段的量；關閉時分頁不出現，即時清單的「W 秒量能倍數」改用 5 日均量平均分攤 |
